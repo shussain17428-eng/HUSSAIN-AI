@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUSSAIN AI</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101522;
+            color: white;
+        }
+        header {
+            padding: 20px;
+            text-align: center;
+            background: #19243b;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        main {
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+        #chat {
+            height: 55vh;
+            overflow-y: auto;
+            padding: 15px;
+            background: #19243b;
+            border-radius: 15px;
+        }
+        .message {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            background: #293750;
+            overflow-wrap: anywhere;
+        }
+        .user { background: #245b83; }
+        .input-area { display: flex; gap: 8px; margin-top: 15px; }
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 0;
+            border-radius: 10px;
+        }
+        button {
+            padding: 14px;
+            border: 0;
+            border-radius: 10px;
+            background: #477df5;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>🤖 HUSSAIN AI</header>
+    <main>
+        <div id="chat">
+            <div class="message">
+                Hello! I am HUSSAIN AI.
+                How can I help you?
+            </div>
+        </div>
+        <div class="input-area">
+            <input id="userInput" placeholder="Message HUSSAIN AI...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </main>
+    <script>
+        function sendMessage() {
+            const input = document.getElementById("userInput");
+            const chat = document.getElementById("chat");
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            const bubble = document.createElement("div");
+            bubble.className = "message user";
+            bubble.textContent = message;
+            chat.appendChild(bubble);
+
+            input.value = "";
+            chat.scrollTop = chat.scrollHeight;
+        }
+    </script>
+</body>
+</html>
